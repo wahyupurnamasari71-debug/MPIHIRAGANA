@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- Lab Maya Hiragana - Bahasa Jepang - Fase F SMA -->
+  <!-- Struktur:
+       index.html
+       assets/
+         css/style.css
+         js/app.js
+         images/splash.jpg
+         images/profil.png
+         sounds/README.txt
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Maya Huruf Hiragana</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ═══ SPLASH SCREEN ═══ -->
+<div id="splash-screen">
+  <img class="splash-bg" src="assets/images/splash.jpg" alt="Splash">
+  <div class="splash-inner">
+    <div>
+      <h1>🇯🇵 Lab Maya Hiragana</h1>
+      <p>Belajar Huruf Hiragana dengan Cara Seru &amp; Interaktif!</p>
+    </div>
+    <button class="btn-start" onclick="startApp()">MULAI</button>
+    <div class="spinner" id="spinner">
+      <div class="spin"></div>
+      <span>Memuat...</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="main-content">
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <span style="font-size:1.6rem;">🇯🇵</span>
+      <div>
+        <h1>Lab Maya — Huruf Hiragana</h1>
+        <p>Bahasa Jepang · Fase F SMA · Kurikulum Merdeka</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav>
+    <button class="tab-btn active" data-tab="teori">📖 Teori</button>
+    <button class="tab-btn" data-tab="prosedur">📋 Prosedur</button>
+    <button class="tab-btn" data-tab="simulasi">🎮 Simulasi</button>
+    <button class="tab-btn" data-tab="lkpd">📝 LKPD</button>
+    <button class="tab-btn" data-tab="pengembang">👩‍🏫 Pengembang</button>
+  </nav>
+
+  <!-- Tab Panels -->
+  <main>
+
+    <!-- ── TEORI ── -->
+    <section class="tab-panel active" id="panel-teori">
+      <h2 class="section-title">Tabel Hiragana Dasar (46 Karakter)</h2>
+      <p class="section-desc">Hiragana adalah salah satu sistem tulisan Jepang yang terdiri dari 46 karakter suku kata. Bacaan dari kiri ke kanan, atas ke bawah.</p>
+      <div class="teori-grid">
+        <!-- Vokal -->
+        <div class="kana-cell vowel">あ<br>a</div>
+        <div class="kana-cell vowel">い<br>i</div>
+        <div class="kana-cell vowel">う<br>u</div>
+        <div class="kana-cell vowel">え<br>e</div>
+        <div class="kana-cell vowel">お<br>o</div>
+        <!-- K -->
+        <div class="kana-cell k-row">か<br>ka</div>
+        <div class="kana-cell k-row">き<br>ki</div>
+        <div class="kana-cell k-row">く<br>ku</div>
+        <div class="kana-cell k-row">け<br>ke</div>
+        <div class="kana-cell k-row">こ<br>ko</div>
+        <!-- S -->
+        <div class="kana-cell s-row">さ<br>sa</div>
+        <div class="kana-cell s-row">し<br>shi</div>
+        <div class="kana-cell s-row">す<br>su</div>
+        <div class="kana-cell s-row">せ<br>se</div>
+        <div class="kana-cell s-row">そ<br>so</div>
+        <!-- T -->
+        <div class="kana-cell t-row">た<br>ta</div>
+        <div class="kana-cell t-row">ち<br>chi</div>
+        <div class="kana-cell t-row">つ<br>tsu</div>
+        <div class="kana-cell t-row">て<br>te</div>
+        <div class="kana-cell t-row">と<br>to</div>
+        <!-- N -->
+        <div class="kana-cell n-row">な<br>na</div>
+        <div class="kana-cell n-row">に<br>ni</div>
+        <div class="kana-cell n-row">ぬ<br>nu</div>
+        <div class="kana-cell n-row">ね<br>ne</div>
+        <div class="kana-cell n-row">の<br>no</div>
+        <!-- H -->
+        <div class="kana-cell h-row">は<br>ha</div>
+        <div class="kana-cell h-row">ひ<br>hi</div>
+        <div class="kana-cell h-row">ふ<br>fu</div>
+        <div class="kana-cell h-row">へ<br>he</div>
+        <div class="kana-cell h-row">ほ<br>ho</div>
+        <!-- M -->
+        <div class="kana-cell m-row">ま<br>ma</div>
+        <div class="kana-cell m-row">み<br>mi</div>
+        <div class="kana-cell m-row">む<br>mu</div>
+        <div class="kana-cell m-row">め<br>me</div>
+        <div class="kana-cell m-row">も<br>mo</div>
+        <!-- Y -->
+        <div class="kana-cell y-row">や<br>ya</div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell y-row">ゆ<br>yu</div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell y-row">よ<br>yo</div>
+        <!-- R -->
+        <div class="kana-cell r-row">ら<br>ra</div>
+        <div class="kana-cell r-row">り<br>ri</div>
+        <div class="kana-cell r-row">る<br>ru</div>
+        <div class="kana-cell r-row">れ<br>re</div>
+        <div class="kana-cell r-row">ろ<br>ro</div>
+        <!-- W -->
+        <div class="kana-cell w-row">わ<br>wa</div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell w-row">を<br>wo</div>
+        <!-- N end -->
+        <div class="kana-cell n-end">ん<br>n</div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell empty"></div>
+        <div class="kana-cell empty"></div>
+      </div>
+      <p style="font-size:.75rem;color:#9ca3af;margin-top:10px;">※ Sel kosong = karakter tidak ada dalam sistem hiragana standar</p>
+    </section>
+
+    <!-- ── PROSEDUR ── -->
+    <section class="tab-panel" id="panel-prosedur">
+      <h2 class="section-title">Prosedur Penggunaan Lab Maya</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><p><strong>Baca Teori:</strong> Pelajari tabel 46 karakter hiragana beserta cara bacanya di tab Teori.</p></div>
+        <div class="step"><div class="step-num">2</div><p><strong>Latihan Simulasi:</strong> Buka tab Simulasi, baca romaji yang ditampilkan, lalu klik huruf hiragana yang sesuai.</p></div>
+        <div class="step"><div class="step-num">3</div><p><strong>Perhatikan Umpan Balik:</strong> Kartu berwarna hijau = benar ✅, merah = salah ❌. Skor dicatat otomatis.</p></div>
+        <div class="step"><div class="step-num">4</div><p><strong>Kerjakan LKPD:</strong> Buka tab LKPD, cocokkan setiap karakter hiragana dengan bacaannya, lalu klik Periksa.</p></div>
+        <div class="step"><div class="step-num">5</div><p><strong>Ulangi Jika Perlu:</strong> Klik tombol Reset di Simulasi atau LKPD untuk mulai dari awal. Terus berlatih hingga hafal!</p></div>
+      </div>
+    </section>
+
+    <!-- ── SIMULASI ── -->
+    <section class="tab-panel" id="panel-simulasi">
+      <div class="sim-header">
+        <h2 class="section-title" style="margin:0;">Simulasi Hiragana</h2>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="score-badge" id="sim-score">Skor: 0/0</span>
+          <button class="btn-reset" onclick="resetSimulation()">↺ Reset</button>
+        </div>
+      </div>
+      <p id="sim-prompt">Klik huruf yang bunyinya:</p>
+      <div id="sim-question">?</div>
+      <div id="sim-grid"></div>
+      <p id="sim-feedback"></p>
+    </section>
+
+    <!-- ── LKPD ── -->
+    <section class="tab-panel" id="panel-lkpd">
+      <h2 class="section-title">LKPD — Lembar Kerja Peserta Didik</h2>
+      <p class="section-desc">Jodohkan setiap huruf hiragana dengan bacaan (romaji) yang tepat, lalu klik <strong>Periksa</strong>.</p>
+      <div class="lkpd-rows" id="lkpd-area"></div>
+      <div class="lkpd-btns">
+        <button class="btn-action btn-primary" onclick="checkLKPD()">✔ Periksa</button>
+        <button class="btn-action btn-secondary" onclick="resetLKPD()">↺ Reset</button>
+      </div>
+      <p id="lkpd-result"></p>
+    </section>
+
+    <!-- ── PENGEMBANG ── -->
+    <section class="tab-panel" id="panel-pengembang">
+      <div class="dev-card">
+        <div class="dev-photo-wrap">
+          <div class="dev-photo-halo"></div>
+          <img class="dev-photo"
+               src="assets/images/profil.png"
+               alt="Foto Pengembang">
+        </div>
+        <div class="dev-info">
+          <h2>Wahyu Indah Purnamasari, S. Pd.</h2>
+          <div class="role">Guru Bahasa Jepang · Pengembang Lab Maya</div>
+          <p>Pendidik berdedikasi yang mengembangkan media pembelajaran digital interaktif untuk meningkatkan kualitas pembelajaran Bahasa Jepang di SMA Fase F berbasis Kurikulum Merdeka.</p>
+        </div>
+        <div class="dev-badges">
+          <span class="badge">Bahasa Jepang</span>
+          <span class="badge">Fase F SMA</span>
+          <span class="badge">Kurikulum Merdeka</span>
+          <span class="badge">Lab Maya v2.0</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
